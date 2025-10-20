@@ -87,13 +87,14 @@ class Config:
         )))
 
     @property
+    @property
     def master_backend(self):
         """
         Checks whether setup is running on a master backend server
         :return: bool
         """
-        return self.multi_servers and \
-               self.__config.get("backend_server_role") == "master"
+        return (self.__config.get("server_role") == "backend" and 
+                self.__config.get("backend_server_role") == "master")
 
     @property
     def slave_backend(self):
