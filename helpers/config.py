@@ -194,12 +194,6 @@ class Config:
         :return: dict
         """
         if not self.__primary_ip:
-            CLI.colored_print("╔══════════════════════════════════════════════════════╗", CLI.COLOR_ERROR)
-            CLI.colored_print("║ No valid networks detected. Can not continue!        ║", CLI.COLOR_ERROR)
-            CLI.colored_print("║ Please connect to a network and re-run the command.  ║", CLI.COLOR_ERROR)
-            CLI.colored_print("╚══════════════════════════════════════════════════════╝", CLI.COLOR_ERROR)
-            sys.exit(1)
-        else:
 
             config = self.get_config_template()
             config.update(self.__config)
@@ -247,6 +241,12 @@ class Config:
             self.__config = config
             self.write_config()
             return config
+        else:
+            CLI.colored_print("╔══════════════════════════════════════════════════════╗", CLI.COLOR_ERROR)
+            CLI.colored_print("║ No valid networks detected. Can not continue!        ║", CLI.COLOR_ERROR)
+            CLI.colored_print("║ Please connect to a network and re-run the command.  ║", CLI.COLOR_ERROR)
+            CLI.colored_print("╚══════════════════════════════════════════════════════╝", CLI.COLOR_ERROR)
+            sys.exit(1)
 
     def get_config(self):
         return self.__config
