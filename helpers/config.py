@@ -946,30 +946,42 @@ class Config:
         """
         Customize services ports
         """
-        CLI.colored_print("Do you want to customize service ports?", CLI.COLOR_SUCCESS)
-        CLI.colored_print("\t1) Yes")
-        CLI.colored_print("\t2) No")
-        self.__config["customized_ports"] = CLI.get_response([Config.TRUE, Config.FALSE],
-                                                             self.__config.get("customized_ports",
-                                                                               Config.FALSE))
-        if self.__config.get("customized_ports") == Config.TRUE:
-            CLI.colored_print("PostgreSQL?", CLI.COLOR_SUCCESS)
-            self.__config["postgresql_port"] = CLI.get_response(r"~^\d+$", self.__config.get("postgresql_port", "5432"))
+        if self.backend_questions:
+            CLI.colored_print("PostgreSQL port?", CLI.COLOR_SUCCESS)
+            while True:
+                self.__config["postgresql_port"] = CLI.get_response(r"~^\d+$",
+                                                                   self.__config.get("postgresql_port", "5432"))
+                if self.__is_port_allowed(self.__config["postgresql_port"]):
+                    break
+                else:
+                    CLI.colored_print("Ports 80 and 443 are reserved!", CLI.COLOR_ERROR)
 
-            CLI.colored_print("MongoDB?", CLI.COLOR_SUCCESS)
-            self.__config["mongo_port"] = CLI.get_response(r"~^\d+$", self.__config.get("mongo_port", "27017"))
+            CLI.colored_print("MongoDB port?", CLI.COLOR_SUCCESS)
+            while True:
+                self.__config["mongo_port"] = CLI.get_response(r"~^\d+$",
+                                                              self.__config.get("mongo_port", "27017"))
+                if self.__is_port_allowed(self.__config["mongo_port"]):
+                    break
+                else:
+                    CLI.colored_print("Ports 80 and 443 are reserved!", CLI.COLOR_ERROR)
 
-            CLI.colored_print("Redis (main)?", CLI.COLOR_SUCCESS)
-            self.__config["redis_main_port"] = CLI.get_response(r"~^\d+$", self.__config.get("redis_main_port", "6379"))
+            CLI.colored_print("Redis main port?", CLI.COLOR_SUCCESS)
+            while True:
+                self.__config["redis_main_port"] = CLI.get_response(r"~^\d+$",
+                                                                   self.__config.get("redis_main_port", "6379"))
+                if self.__is_port_allowed(self.__config["redis_main_port"]):
+                    break
+                else:
+                    CLI.colored_print("Ports 80 and 443 are reserved!", CLI.COLOR_ERROR)
 
-            CLI.colored_print("Redis (cache)?", CLI.COLOR_SUCCESS)
-            self.__config["redis_cache_port"] = CLI.get_response(r"~^\d+$",
-                                                                 self.__config.get("redis_cache_port", "6380"))
-        else:
-            self.__config["postgresql_port"] = "5432"
-            self.__config["mongo_port"] = "27017"
-            self.__config["redis_main_port"] = "6379"
-            self.__config["redis_cache_port"] = "6380"
+            CLI.colored_print("Redis cache port?", CLI.COLOR_SUCCESS)
+            while True:
+                self.__config["redis_cache_port"] = CLI.get_response(r"~^\d+$",
+                                                                    self.__config.get("redis_cache_port", "6380"))
+                if self.__is_port_allowed(self.__config["redis_cache_port"]):
+                    break
+                else:
+                    CLI.colored_print("Ports 80 and 443 are reserved!", CLI.COLOR_ERROR)
 
     def __questions_private_routes(self):
         """
