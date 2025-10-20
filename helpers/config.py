@@ -48,7 +48,11 @@ class Config:
 
     @property
     def block_common_http_ports(self):
-        return self.use_letsencrypt or self.__config.get("block_common_http_ports") == Config.TRUE
+        """
+        Checks whether common HTTP ports should be blocked
+        :return: bool 
+        """
+        return self.__config.get("block_common_http_ports") == Config.TRUE
 
     def auto_detect_network(self):
         """
