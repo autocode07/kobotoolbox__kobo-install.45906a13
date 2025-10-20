@@ -1282,14 +1282,12 @@ class Config:
                         ))
 
     def __welcome(self):
-        CLI.colored_print("╔═══════════════════════════════════════════════════════════════╗", CLI.COLOR_WARNING)
-        CLI.colored_print("║ Welcome to KoBoInstall!                                       ║", CLI.COLOR_WARNING)
-        CLI.colored_print("║                                                               ║", CLI.COLOR_WARNING)
-        CLI.colored_print("║ You are going to be asked some questions that will            ║", CLI.COLOR_WARNING)
-        CLI.colored_print("║ determine how to build the configuration of `KoBoToolBox`.    ║", CLI.COLOR_WARNING)
-        CLI.colored_print("║                                                               ║", CLI.COLOR_WARNING)
-        CLI.colored_print("║ Some questions already have default values (within brackets). ║", CLI.COLOR_WARNING)
-        CLI.colored_print("║ Just press `enter` to accept the default value or enter `-`   ║", CLI.COLOR_WARNING)
-        CLI.colored_print("║ to remove previously entered value.                           ║", CLI.COLOR_WARNING)
-        CLI.colored_print("║ Otherwise choose between choices or type your answer.         ║", CLI.COLOR_WARNING)
-        CLI.colored_print("╚═══════════════════════════════════════════════════════════════╝", CLI.COLOR_WARNING)
+        """
+        Displays welcome message to user
+        """
+        CLI.colored_print("╔═══════════════════════════════════════════════════════════════╗", CLI.COLOR_SUCCESS)
+        CLI.colored_print("║                        Welcome to KoBoInstall!                ║", CLI.COLOR_SUCCESS)
+        CLI.colored_print("║                                                               ║", CLI.COLOR_SUCCESS)
+        CLI.colored_print("║ You are going to be asked some questions that will determine  ║", CLI.COLOR_SUCCESS)
+        CLI.colored_print("║ how KoBoToolbox is installed and configured.                  ║", CLI.COLOR_SUCCESS)
+        CLI.colored_print("╚═══════════════════════════════════════════════════════════════╝", CLI.COLOR_SUCCESS)
